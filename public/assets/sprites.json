@@ -1,0 +1,1226 @@
+{
+ "pappu": {
+  "cellW": 810,
+  "cellH": 481,
+  "ox": 0.5,
+  "oy": 0.9555,
+  "H": 438,
+  "anims": {
+   "idle": {
+    "frames": [
+     "f0",
+     "f1",
+     "f2",
+     "f3",
+     "f4"
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "walk": {
+    "frames": [
+     "f5",
+     "f6",
+     "f7",
+     "f8",
+     "f9",
+     "f10",
+     "f11"
+    ],
+    "fps": 9,
+    "loop": true
+   },
+   "atkA": {
+    "frames": [
+     "f13",
+     "f14",
+     "f15",
+     "f16",
+     "f17",
+     "f18"
+    ],
+    "fps": 12,
+    "loop": false
+   },
+   "atkB": {
+    "frames": [
+     "f19",
+     "f20",
+     "f21",
+     "f22",
+     "f23",
+     "f24",
+     "f25"
+    ],
+    "fps": 11,
+    "loop": false
+   },
+   "atkC": {
+    "frames": [
+     "f26",
+     "f27",
+     "f28",
+     "f29",
+     "f30"
+    ],
+    "fps": 9,
+    "loop": false
+   },
+   "hurt": {
+    "frames": [
+     "f31",
+     "f32"
+    ],
+    "fps": 10,
+    "loop": false
+   },
+   "death": {
+    "frames": [
+     "f33",
+     "f34",
+     "f35",
+     "f36",
+     "f37",
+     "f38",
+     "f39",
+     "f40",
+     "f41",
+     "f42"
+    ],
+    "fps": 9,
+    "loop": false
+   }
+  },
+  "vfx": {}
+ },
+ "lohar": {
+  "cellW": 1078,
+  "cellH": 526,
+  "ox": 0.5,
+  "oy": 0.9543,
+  "H": 481,
+  "anims": {
+   "idle": {
+    "frames": [
+     "f0",
+     "f1",
+     "f2",
+     "f3"
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "walk": {
+    "frames": [
+     "f4",
+     "f5",
+     "f6",
+     "f7",
+     "f8",
+     "f9",
+     "f10",
+     "f11"
+    ],
+    "fps": 9,
+    "loop": true
+   },
+   "atkA": {
+    "frames": [
+     "f12",
+     "f13",
+     "f14",
+     "f15",
+     "f16",
+     "f17",
+     "f18"
+    ],
+    "fps": 12,
+    "loop": false
+   },
+   "atkB": {
+    "frames": [
+     "f19",
+     "f20",
+     "f21",
+     "f22",
+     "f23",
+     "f24",
+     "f25"
+    ],
+    "fps": 12,
+    "loop": false
+   },
+   "atkC": {
+    "frames": [
+     "f26",
+     "f27",
+     "f28",
+     "f29",
+     "f30",
+     "f31",
+     "f32",
+     "f33"
+    ],
+    "fps": 11,
+    "loop": false
+   },
+   "taunt": {
+    "frames": [
+     "f34a",
+     "f35",
+     "f36",
+     "f37",
+     "f38",
+     "f39"
+    ],
+    "fps": 8,
+    "loop": false
+   },
+   "hurt": {
+    "frames": [
+     "f34b",
+     "f40"
+    ],
+    "fps": 10,
+    "loop": false
+   },
+   "death": {
+    "frames": [
+     "f42",
+     "f43",
+     "f44",
+     "f45",
+     "f46",
+     "f47",
+     "f48",
+     "f49",
+     "f50",
+     "f51"
+    ],
+    "fps": 9,
+    "loop": false
+   }
+  },
+  "vfx": {}
+ },
+ "kesar": {
+  "cellW": 775,
+  "cellH": 451,
+  "ox": 0.5,
+  "oy": 0.9532,
+  "H": 412,
+  "anims": {
+   "idle": {
+    "frames": [
+     "f0",
+     "f1",
+     "f2",
+     "f3"
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "walk": {
+    "frames": [
+     "f4",
+     "f5",
+     "f6",
+     "f7",
+     "f8",
+     "f9",
+     "f10",
+     "f11"
+    ],
+    "fps": 10,
+    "loop": true
+   },
+   "atkA": {
+    "frames": [
+     "f12",
+     "f13",
+     "f14",
+     "f15",
+     "f16",
+     "f17",
+     "f18"
+    ],
+    "fps": 12,
+    "loop": false
+   },
+   "atkB": {
+    "frames": [
+     "f19",
+     "f20",
+     "f21",
+     "f22",
+     "f23",
+     "f24",
+     "f25"
+    ],
+    "fps": 13,
+    "loop": false
+   },
+   "atkC": {
+    "frames": [
+     "f26",
+     "f27",
+     "f28",
+     "f29",
+     "f30",
+     "f31"
+    ],
+    "fps": 11,
+    "loop": false
+   },
+   "hurt": {
+    "frames": [
+     "f34",
+     "f35"
+    ],
+    "fps": 10,
+    "loop": false
+   },
+   "death": {
+    "frames": [
+     "f36",
+     "f37",
+     "f38",
+     "f39",
+     "f40",
+     "f41",
+     "f42",
+     "f43",
+     "f44",
+     "f45",
+     "f46",
+     "f47"
+    ],
+    "fps": 10,
+    "loop": false
+   }
+  },
+  "vfx": {
+   "boom": [
+    "f32",
+    "f33"
+   ]
+  }
+ },
+ "rani": {
+  "cellW": 919,
+  "cellH": 430,
+  "ox": 0.5,
+  "oy": 0.9542,
+  "H": 394,
+  "anims": {
+   "idle": {
+    "frames": [
+     "f0",
+     "f1",
+     "f2",
+     "f3"
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "walk": {
+    "frames": [
+     "f4",
+     "f5",
+     "f6",
+     "f7",
+     "f8",
+     "f9",
+     "f10",
+     "f11",
+     "f12"
+    ],
+    "fps": 11,
+    "loop": true
+   },
+   "atkA": {
+    "frames": [
+     "f13",
+     "f14",
+     "f15",
+     "f16",
+     "f17",
+     "f18",
+     "f19"
+    ],
+    "fps": 14,
+    "loop": false
+   },
+   "atkB": {
+    "frames": [
+     "f20",
+     "f21",
+     "f22",
+     "f23",
+     "f24",
+     "f25",
+     "f26",
+     "f27"
+    ],
+    "fps": 14,
+    "loop": false
+   },
+   "atkC": {
+    "frames": [
+     "f28",
+     "f29",
+     "f30",
+     "f31",
+     "f32",
+     "f33",
+     "f34"
+    ],
+    "fps": 12,
+    "loop": false
+   },
+   "hurt": {
+    "frames": [
+     "f35",
+     "f36"
+    ],
+    "fps": 10,
+    "loop": false
+   },
+   "death": {
+    "frames": [
+     "f37",
+     "f38",
+     "f39",
+     "f40",
+     "f41",
+     "f42",
+     "f43",
+     "f44",
+     "f45",
+     "f46",
+     "f47"
+    ],
+    "fps": 10,
+    "loop": false
+   }
+  },
+  "vfx": {}
+ },
+ "aghori": {
+  "cellW": 786,
+  "cellH": 474,
+  "ox": 0.5,
+  "oy": 0.9544,
+  "H": 419,
+  "anims": {
+   "idle": {
+    "frames": [
+     "f0",
+     "f1",
+     "f2",
+     "f3"
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "walk": {
+    "frames": [
+     "f4",
+     "f5",
+     "f6",
+     "f7",
+     "f8",
+     "f9",
+     "f10"
+    ],
+    "fps": 9,
+    "loop": true
+   },
+   "atkA": {
+    "frames": [
+     "f11",
+     "f12",
+     "f13",
+     "f14",
+     "f15",
+     "f16"
+    ],
+    "fps": 11,
+    "loop": false
+   },
+   "atkB": {
+    "frames": [
+     "f17",
+     "f18",
+     "f19",
+     "f20",
+     "f21",
+     "f22",
+     "f23",
+     "f24"
+    ],
+    "fps": 10,
+    "loop": false
+   },
+   "atkC": {
+    "frames": [
+     "f25",
+     "f26",
+     "f27",
+     "f28",
+     "f29",
+     "f30",
+     "f31",
+     "f32"
+    ],
+    "fps": 10,
+    "loop": false
+   },
+   "hurt": {
+    "frames": [
+     "f33",
+     "f34"
+    ],
+    "fps": 10,
+    "loop": false
+   },
+   "death": {
+    "frames": [
+     "f35",
+     "f36",
+     "f37",
+     "f38",
+     "f39",
+     "f40",
+     "f41",
+     "f42",
+     "f43",
+     "f44",
+     "f45"
+    ],
+    "fps": 9,
+    "loop": false
+   }
+  },
+  "vfx": {}
+ },
+ "vikram": {
+  "cellW": 715,
+  "cellH": 434,
+  "ox": 0.5,
+  "oy": 0.9556,
+  "H": 400,
+  "anims": {
+   "idle": {
+    "frames": [
+     "f0",
+     "f1",
+     "f2",
+     "f3"
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "walk": {
+    "frames": [
+     "f4",
+     "f5",
+     "f6",
+     "f7",
+     "f8",
+     "f9",
+     "f10",
+     "f11"
+    ],
+    "fps": 10,
+    "loop": true
+   },
+   "atkA": {
+    "frames": [
+     "f12",
+     "f13",
+     "f14",
+     "f15",
+     "f16",
+     "f17",
+     "f18",
+     "f19"
+    ],
+    "fps": 13,
+    "loop": false
+   },
+   "atkB": {
+    "frames": [
+     "f20",
+     "f21",
+     "f22",
+     "f23",
+     "f24",
+     "f25",
+     "f26",
+     "f27"
+    ],
+    "fps": 14,
+    "loop": false
+   },
+   "atkC": {
+    "frames": [
+     "f28",
+     "f29",
+     "f30",
+     "f31",
+     "f32",
+     "f35"
+    ],
+    "fps": 11,
+    "loop": false
+   },
+   "hurt": {
+    "frames": [
+     "f37",
+     "f38"
+    ],
+    "fps": 10,
+    "loop": false
+   },
+   "death": {
+    "frames": [
+     "f39",
+     "f40",
+     "f41",
+     "f42",
+     "f43",
+     "f44",
+     "f45",
+     "f46",
+     "f47",
+     "f48",
+     "f49",
+     "f50"
+    ],
+    "fps": 9,
+    "loop": false
+   }
+  },
+  "vfx": {
+   "boom2": [
+    "f33",
+    "f34"
+   ]
+  }
+ },
+ "chain": {
+  "cellW": 541,
+  "cellH": 405,
+  "ox": 0.5,
+  "oy": 0.9603,
+  "H": 356,
+  "anims": {
+   "idle": {
+    "frames": [
+     "f0",
+     "f1",
+     "f2",
+     "f3"
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "walk": {
+    "frames": [
+     "f4",
+     "f5",
+     "f6",
+     "f7",
+     "f8",
+     "f9",
+     "f10",
+     "f11"
+    ],
+    "fps": 11,
+    "loop": true
+   },
+   "attack": {
+    "frames": [
+     "f12",
+     "f13",
+     "f14",
+     "f15",
+     "f16",
+     "f17",
+     "f18",
+     "f19"
+    ],
+    "fps": 13,
+    "loop": false
+   },
+   "hurt": {
+    "frames": [
+     "f20",
+     "f21"
+    ],
+    "fps": 10,
+    "loop": false
+   },
+   "stun": {
+    "frames": [
+     "f22",
+     "f23"
+    ],
+    "fps": 4,
+    "loop": true
+   },
+   "death": {
+    "frames": [
+     "f24",
+     "f25",
+     "f26",
+     "f27",
+     "f28",
+     "f29"
+    ],
+    "fps": 10,
+    "loop": false
+   }
+  },
+  "vfx": {}
+ },
+ "lathi": {
+  "cellW": 715,
+  "cellH": 408,
+  "ox": 0.5,
+  "oy": 0.9616,
+  "H": 362,
+  "anims": {
+   "idle": {
+    "frames": [
+     "f0",
+     "f1",
+     "f2",
+     "f3"
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "walk": {
+    "frames": [
+     "f4",
+     "f5",
+     "f6",
+     "f7",
+     "f8",
+     "f9",
+     "f10",
+     "f11"
+    ],
+    "fps": 11,
+    "loop": true
+   },
+   "attack": {
+    "frames": [
+     "f12",
+     "f13",
+     "f14",
+     "f15",
+     "f16",
+     "f17",
+     "f18",
+     "f19"
+    ],
+    "fps": 13,
+    "loop": false
+   },
+   "hurt": {
+    "frames": [
+     "f20",
+     "f21"
+    ],
+    "fps": 10,
+    "loop": false
+   },
+   "stun": {
+    "frames": [
+     "f22",
+     "f23"
+    ],
+    "fps": 4,
+    "loop": true
+   },
+   "death": {
+    "frames": [
+     "f24",
+     "f25",
+     "f26",
+     "f27",
+     "f28"
+    ],
+    "fps": 10,
+    "loop": false
+   }
+  },
+  "vfx": {}
+ },
+ "knife": {
+  "cellW": 551,
+  "cellH": 393,
+  "ox": 0.5,
+  "oy": 0.96,
+  "H": 362,
+  "anims": {
+   "idle": {
+    "frames": [
+     "f0",
+     "f1",
+     "f2",
+     "f3"
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "walk": {
+    "frames": [
+     "f4",
+     "f5",
+     "f6",
+     "f7",
+     "f8",
+     "f9",
+     "f10",
+     "f11"
+    ],
+    "fps": 11,
+    "loop": true
+   },
+   "attack": {
+    "frames": [
+     "f12",
+     "f13",
+     "f14",
+     "f15",
+     "f16",
+     "f17"
+    ],
+    "fps": 13,
+    "loop": false
+   },
+   "hurt": {
+    "frames": [
+     "f18",
+     "f19"
+    ],
+    "fps": 10,
+    "loop": false
+   },
+   "stun": {
+    "frames": [
+     "f20",
+     "f21"
+    ],
+    "fps": 4,
+    "loop": true
+   },
+   "death": {
+    "frames": [
+     "f22",
+     "f23",
+     "f24",
+     "f25"
+    ],
+    "fps": 10,
+    "loop": false
+   }
+  },
+  "vfx": {}
+ },
+ "bouncer": {
+  "cellW": 585,
+  "cellH": 465,
+  "ox": 0.5,
+  "oy": 0.9616,
+  "H": 431,
+  "anims": {
+   "idle": {
+    "frames": [
+     "f0",
+     "f1",
+     "f2",
+     "f3"
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "walk": {
+    "frames": [
+     "f4",
+     "f5",
+     "f6",
+     "f7",
+     "f8",
+     "f9",
+     "f10",
+     "f11"
+    ],
+    "fps": 11,
+    "loop": true
+   },
+   "attack": {
+    "frames": [
+     "f12",
+     "f13",
+     "f14",
+     "f15",
+     "f16",
+     "f17",
+     "f18",
+     "f19"
+    ],
+    "fps": 13,
+    "loop": false
+   },
+   "hurt": {
+    "frames": [
+     "f20",
+     "f21"
+    ],
+    "fps": 10,
+    "loop": false
+   },
+   "stun": {
+    "frames": [
+     "f22",
+     "f23"
+    ],
+    "fps": 4,
+    "loop": true
+   },
+   "death": {
+    "frames": [
+     "f24",
+     "f25",
+     "f26",
+     "f27",
+     "f28",
+     "f29",
+     "f30"
+    ],
+    "fps": 10,
+    "loop": false
+   }
+  },
+  "vfx": {}
+ },
+ "dacoit": {
+  "cellW": 679,
+  "cellH": 400,
+  "ox": 0.5,
+  "oy": 0.9567,
+  "H": 362,
+  "anims": {
+   "idle": {
+    "frames": [
+     "f2",
+     "f3",
+     "f4"
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "walk": {
+    "frames": [
+     "f6",
+     "f7",
+     "f8",
+     "f9",
+     "f10",
+     "f11",
+     "f12",
+     "f13"
+    ],
+    "fps": 11,
+    "loop": true
+   },
+   "attack": {
+    "frames": [
+     "f15",
+     "f16",
+     "f17",
+     "f18",
+     "f19",
+     "f20"
+    ],
+    "fps": 13,
+    "loop": false
+   },
+   "hurt": {
+    "frames": [
+     "f22",
+     "f23"
+    ],
+    "fps": 10,
+    "loop": false
+   },
+   "stun": {
+    "frames": [
+     "f24",
+     "f25"
+    ],
+    "fps": 4,
+    "loop": true
+   },
+   "death": {
+    "frames": [
+     "f27",
+     "f28",
+     "f29",
+     "f30",
+     "f31",
+     "f32"
+    ],
+    "fps": 10,
+    "loop": false
+   }
+  },
+  "vfx": {}
+ },
+ "hero": {
+  "cellW": 636,
+  "cellH": 410,
+  "ox": 0.5,
+  "oy": 0.9514,
+  "H": 362,
+  "anims": {
+   "idle": {
+    "frames": [
+     "f0",
+     "f1",
+     "f2",
+     "f3"
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "frames": [
+     "f4",
+     "f5",
+     "f6",
+     "f7",
+     "f8",
+     "f9",
+     "f10",
+     "f11"
+    ],
+    "fps": 14,
+    "loop": true
+   },
+   "jump": {
+    "frames": [
+     "f13"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "tuck": {
+    "frames": [
+     "f14"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "fall": {
+    "frames": [
+     "f15"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "land": {
+    "frames": [
+     "f12"
+    ],
+    "fps": 12,
+    "loop": false
+   },
+   "atk1": {
+    "frames": [
+     "f16",
+     "f17"
+    ],
+    "fps": 18,
+    "loop": false
+   },
+   "atk2": {
+    "frames": [
+     "f18",
+     "f19"
+    ],
+    "fps": 18,
+    "loop": false
+   },
+   "atk3": {
+    "frames": [
+     "f20",
+     "f21"
+    ],
+    "fps": 16,
+    "loop": false
+   },
+   "heavy": {
+    "frames": [
+     "f22",
+     "f23",
+     "f24",
+     "f25"
+    ],
+    "fps": 14,
+    "loop": false
+   },
+   "air": {
+    "frames": [
+     "f17"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "grab": {
+    "frames": [
+     "f26",
+     "f27"
+    ],
+    "fps": 8,
+    "loop": true
+   },
+   "lift": {
+    "frames": [
+     "f28",
+     "f29"
+    ],
+    "fps": 8,
+    "loop": false
+   },
+   "throw": {
+    "frames": [
+     "f30"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "shoot": {
+    "frames": [
+     "f31",
+     "f32",
+     "f33"
+    ],
+    "fps": 16,
+    "loop": false
+   },
+   "roll": {
+    "frames": [
+     "f34",
+     "f35",
+     "f36",
+     "f37",
+     "f38"
+    ],
+    "fps": 16,
+    "loop": false
+   },
+   "hurt": {
+    "frames": [
+     "f39",
+     "f40"
+    ],
+    "fps": 10,
+    "loop": false
+   },
+   "death": {
+    "frames": [
+     "f41",
+     "f42",
+     "f43",
+     "f44"
+    ],
+    "fps": 8,
+    "loop": false
+   }
+  },
+  "vfx": {}
+ },
+ "gunman": {
+  "cellW": 561,
+  "cellH": 402,
+  "ox": 0.5,
+  "oy": 0.9624,
+  "H": 369,
+  "anims": {
+   "idle": {
+    "frames": [
+     "f0",
+     "f1",
+     "f2",
+     "f3"
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "walk": {
+    "frames": [
+     "f4",
+     "f5",
+     "f6",
+     "f7",
+     "f8",
+     "f9",
+     "f10",
+     "f11"
+    ],
+    "fps": 11,
+    "loop": true
+   },
+   "attack": {
+    "frames": [
+     "f12",
+     "f13",
+     "f14",
+     "f15",
+     "f16",
+     "f17",
+     "f18",
+     "f19"
+    ],
+    "fps": 13,
+    "loop": false
+   },
+   "hurt": {
+    "frames": [
+     "f20",
+     "f21"
+    ],
+    "fps": 10,
+    "loop": false
+   },
+   "stun": {
+    "frames": [
+     "f22",
+     "f23"
+    ],
+    "fps": 4,
+    "loop": true
+   },
+   "death": {
+    "frames": [
+     "f24",
+     "f25",
+     "f26",
+     "f27",
+     "f28",
+     "f29",
+     "f30"
+    ],
+    "fps": 10,
+    "loop": false
+   }
+  },
+  "vfx": {}
+ }
+}

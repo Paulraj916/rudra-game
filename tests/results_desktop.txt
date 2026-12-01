@@ -1,0 +1,46 @@
+PASS desktop title screen
+PASS desktop story cutscene plays
+PASS desktop skip cutscenes -> chapter 1
+PASS desktop no on-screen buttons on desktop
+PASS desktop pause freezes the game and resume continues it  2.80 2.80 3.40
+PASS desktop death -> respawn with a life lost
+PASS desktop last life -> game over screen
+PASS desktop retry from game over
+PASS desktop chapter select + settings (volume)
+PASS desktop ch1 loads  DHARAVI ROOFTOPS
+PASS desktop ch1 arena 1 (spawned 3, real-input score 750)
+PASS desktop ch1 fall into pit -> respawn on safe ground  hp=80
+PASS desktop ch1 boss intro card -> fight  pappu
+PASS desktop ch1 boss uses 3 distinct attacks + 3 phases  ['Belly Rush', 'Cleaver Chop', 'Overhead Smash']
+PASS desktop ch1 boss dies (real hits) -> ChapterComplete
+PASS desktop ch2 loads  FREIGHT TRAIN
+PASS desktop ch2 arena 1 (spawned 3, real-input score 770)
+PASS desktop ch2 boss intro card -> fight  kesar
+PASS desktop ch2 boss uses 3 distinct attacks + 3 phases  ['Dynamite', 'Rifle Butt', 'Rifle Shot']
+PASS desktop ch2 boss dies (real hits) -> ChapterComplete
+PASS desktop ch3 loads  THAR DESERT FORT
+PASS desktop ch3 arena 1 (spawned 3, real-input score 60)
+PASS desktop ch3 fall into pit -> respawn on safe ground  hp=80
+PASS desktop ch3 boss intro card -> fight  rani
+PASS desktop ch3 boss uses 3 distinct attacks + 3 phases  ['Twin Talwars', 'Whip Crack', 'Whirlwind']
+PASS desktop ch3 boss dies (real hits) -> ChapterComplete
+PASS desktop ch4 loads  SHIPBREAKING YARD
+PASS desktop ch4 arena 1 (spawned 3, real-input score 210)
+PASS desktop ch4 fall into pit -> respawn on safe ground  hp=80
+PASS desktop ch4 boss intro card -> fight  lohar
+PASS desktop ch4 boss uses 3 distinct attacks + 3 phases  ['Bull Charge', 'Chainsaw Sweep', 'Ground Breaker']
+PASS desktop ch4 boss dies (real hits) -> ChapterComplete
+PASS desktop ch5 loads  GHATS OF VARANASI
+PASS desktop ch5 arena 1 (spawned 3, real-input score 520)
+PASS desktop ch5 fall into pit -> respawn on safe ground  hp=80
+PASS desktop ch5 boss intro card -> fight  aghori
+PASS desktop ch5 boss uses 3 distinct attacks + 3 phases  ['Fire Trident', 'Pyre Eruption', 'Skull Spirits']
+PASS desktop ch5 boss dies (real hits) -> ChapterComplete
+PASS desktop ch6 loads  SYNDICATE TOWER
+PASS desktop ch6 arena 1 (spawned 3, real-input score 1100)
+PASS desktop ch6 fall into pit -> respawn on safe ground  hp=80
+PASS desktop ch6 boss intro card -> fight  vikram
+PASS desktop ch6 boss uses 3 distinct attacks + 3 phases  ['Golden Revolver', 'Grenade', 'Sword Cane']
+PASS desktop ch6 boss dies (real hits) -> Victory
+PASS desktop zero console errors
+desktop 1920x1080: 45/45 passed; fps samples [24, 23, 25, 23, 22, 23, 25, 24, 25, 23, 25, 25]

@@ -1,0 +1,8 @@
+{
+  "name": "rudra-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RUDRA - brutal 2D side-scrolling beat-'em-up set in India (Phaser 3)",
+  "scripts": { "serve": "python3 -m http.server 8130 --directory public" },
+  "dependencies": { "phaser": "3.90.0" }
+}
