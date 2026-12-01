@@ -2,7 +2,7 @@
 
 A brutal 2D side-scrolling beat-'em-up set across India, inspired by Shank. Built with Phaser 3 (HTML5) and packaged for Android.
 
-**Play:** https://rudra-game.onrender.com · **Android APK:** see the GitHub release `v1.0.0`
+**Play:** https://rudra-game.onrender.com · **Android APK:** [RUDRA-1.0.0.apk](https://github.com/Paulraj916/rudra-game/releases/download/v1.0.0/RUDRA-1.0.0.apk) (release `v1.0.0`)
 
 ## Story / chapters
 | # | Chapter | Boss | Boss attacks |
@@ -96,6 +96,18 @@ python3 tests/play.py desktop4k 3840 2160 shots
 python3 tests/play.py mobile 844 390 mobile shots
 ```
 `play.py` covers title → story (skip) → every chapter (load, arena wave with real input, pit fall → respawn, boss intro, all 3 attacks + 3 phases, boss death via real hits → next scene). It also covers death → respawn → game over → retry, pause/resume, chapter select, settings, touch controls on mobile (none on desktop), and zero console errors, page errors or failed requests.
+
+### Latest results (headless Chrome, SwiftShader software GL)
+| Suite | Result |
+|---|---|
+| facing_atlas.py | PASS (97 animations) |
+| facing_play.py | PASS |
+| play.py desktop 1920×1080 | 45/45, 0 console errors, ~20–25 FPS (software GL) |
+| play.py desktop4k 3840×2160 | 45/45, 0 console errors, ~6 FPS (software GL at 8.3 MP; the test runs on game time) |
+| play.py mobile 844×390 @3x, touch | 47/47, 0 console errors, ~24 FPS |
+| apk_payload_smoke.py (the APK's www, lo tier) | PASS |
+
+The headless FPS numbers come from CPU software rendering. Real GPUs run the game at the display refresh rate.
 
 ## Android
 The Capacitor wrapper lives in a separate folder (`rudra-game-app`): appId `com.madhainteriors.rudra`, landscape-locked and immersive. The signed APK is attached to release v1.0.0.

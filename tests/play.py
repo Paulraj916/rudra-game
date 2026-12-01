@@ -2,7 +2,7 @@
 """Automated playthrough: every chapter loads, arenas are fought with real key input, falls and deaths respawn
 (no hangs), every boss fights (3 distinct attacks, phases) and dies, pause/resume, title/story/game-over/victory flow.
 usage: play.py <label> <width> <height> [mobile] [shots]"""
-import asyncio, sys, json, time
+import asyncio, sys, json, time, os
 from common import *
 LABEL = sys.argv[1] if len(sys.argv) > 1 else 'desktop'
 VW, VH = int(sys.argv[2]) if len(sys.argv) > 2 else 1920, int(sys.argv[3]) if len(sys.argv) > 3 else 1080
@@ -12,9 +12,10 @@ def rec(name, ok, info=''):
     RES.append((name, bool(ok), info)); print(('PASS ' if ok else 'FAIL ') + name + ('  ' + str(info) if info else ''), flush=True)
 async def ev(P, js): return await P.p.evaluate(js)
 async def shot(P, name):
-    if SHOTS_ON: await P.p.screenshot(path=SHOTS + name + '.png')
+    if SHOTS_ON: await P.p.screenshot(path=SHOTS + name + '.jpg', type='jpeg', quality=90)
 async def fps(P):
-    f = await ev(P, 'RUDRA.game.loop.actualFps'); FPS.append(f); return f
+    global SLOW
+    f = await ev(P, 'RUDRA.game.loop.actualFps'); FPS.append(f); SLOW = max(SLOW, min(5.0, 22.0 / max(f, 1))); return f
 async def nap(x): await asyncio.sleep(x * SLOW)
 async def skey(P, k, hold=0.06): await key(P, k, hold * SLOW)
 async def calib(P):
@@ -34,8 +35,8 @@ async def tap_button(P, k):
     await P.p.touchscreen.tap(pos[0], pos[1])
 async def fight_bot(P, secs):
     """real input: face the nearest enemy, walk to it and use light/heavy/shoot/grab"""
-    t = time.time(); i = 0
-    while time.time() - t < secs * SLOW:
+    t = time.time(); i = 0; g0 = await ev(P, 'RUDRA_SCENE.simT')
+    while time.time() - t < secs * 8 and (await ev(P, 'RUDRA_SCENE.simT')) - g0 < secs:   # game-time budget
         d = await ev(P, "(() => { const s = RUDRA_SCENE; if (!s) return null; const h = s.hero; let b = null, bd = 1e9; for (const e of s.enemies) { if (e.dead || e.state === 'grabbed') continue; const dd = Math.abs(e.x - h.x); if (dd < bd) { bd = dd; b = e; } } return b ? b.x - h.x : null; })()")
         if d is None: await nap(0.15); continue
         kdir = 'd' if d > 0 else 'a'
@@ -86,12 +87,13 @@ async def chapter(P, ch):
     await nap(0.25); await shot(P, f'bossintro{ch}_{LABEL}') if ch in (1, 6) else None
     go = await until(P, "RUDRA_SCENE.boss && RUDRA_SCENE.boss.state !== 'intro' && !RUDRA_SCENE.frozen", 15)
     rec(f'{LABEL} ch{ch} boss intro card -> fight', intro and go, await ev(P, 'RUDRA_SCENE.boss && RUDRA_SCENE.boss.type'))
-    seen = set(); phases = set(); t = time.time(); shot_done = False
-    while time.time() - t < 26 * SLOW:
+    seen = set(); phases = set(); t = time.time(); shot_done = False; g0 = await ev(P, 'RUDRA_SCENE.simT')
+    while time.time() - t < 26 * 8:
         st = await ev(P, "(() => { const b = RUDRA_SCENE.boss; const h = RUDRA_SCENE.hero; if (Math.abs(h.x - b.x) > 500) h.x = b.x + (h.x < b.x ? -380 : 380); return [b.state, b.atk ? b.atk.name : '', b.phase, b.hp / b.hpMax]; })()")
         if st[0] == 'attack': seen.add(st[1])
         phases.add(st[2])
-        el = (time.time() - t) / SLOW
+        el = (await ev(P, 'RUDRA_SCENE.simT')) - g0   # game seconds
+        if el > 26: break
         if not shot_done and st[0] == 'attack' and el > 2: await shot(P, f'boss{ch}_{LABEL}'); shot_done = True
         if el > 5 and st[2] == 0: await ev(P, "RUDRA_SCENE.boss.damage(RUDRA_SCENE.boss.hpMax * 0.36, 1)")
         if el > 13 and st[2] == 1: await ev(P, "RUDRA_SCENE.boss.damage(RUDRA_SCENE.boss.hpMax * 0.33, 1)")
@@ -103,11 +105,11 @@ async def chapter(P, ch):
     # finish the boss with real hits
     await ev(P, "(() => { const b = RUDRA_SCENE.boss; b.hp = Math.min(b.hp, 30); b.inv = 0; b.setState('idle'); b.cd = 5; const h = RUDRA_SCENE.hero; h.x = b.x - 200; h.facing = 1; h.setState('idle'); })()")
     for k in ['j', 'j', 'j', 'k', 'l', 'l']:
-        if await ev(P, 'RUDRA_SCENE.boss.dead'): break
+        if await ev(P, '!window.RUDRA_SCENE || !RUDRA_SCENE.boss || RUDRA_SCENE.boss.dead'): break
         if MOBILE: await tap_button(P, {'j': 'light', 'k': 'heavy', 'l': 'shoot'}[k])
         else: await skey(P, k, 0.05)
         await nap(0.45)
-    real = await ev(P, 'RUDRA_SCENE.boss.dead')
+    real = await ev(P, '!window.RUDRA_SCENE || !RUDRA_SCENE.boss || RUDRA_SCENE.boss.dead')
     if not real: await ev(P, 'RUDRA_SCENE.boss.damage(99999, 1)')
     nxt = 'Victory' if ch == 6 else 'ChapterComplete'
     done = await until(P, f"RUDRA.game.scene.isActive('{nxt}')", 25)
@@ -192,8 +194,10 @@ async def flows(P):
 async def main():
     async with async_playwright() as pw:
         P = await open_page(pw, VW, VH, '', mobile=MOBILE, dpr=3 if MOBILE else 1)
-        await flows(P)
-        for ch in range(1, 7): await chapter(P, ch)
+        import os
+        only = [int(c) for c in os.environ.get('CHAPTERS', '').split(',') if c]
+        if not only: await flows(P)
+        for ch in (only or range(1, 7)): await chapter(P, ch)
         errs = P.errors
         rec(f'{LABEL} zero console errors', not errs, errs[:5])
         await P.browser.close()
@@ -201,7 +205,9 @@ async def main():
     fail = [r for r in RES if not r[1]]
     summ = f"{LABEL} {VW}x{VH}: {len(RES) - len(fail)}/{len(RES)} passed; fps samples {[round(f) for f in FPS]}; wall-clock stretch x{SLOW:.1f}"
     print('\n' + summ)
-    with open(f'/workspace/rudra-game/tests/results_{LABEL}.txt', 'w') as f:
+    if os.environ.get('CHAPTERS'): LABEL_F = LABEL + '_partial'
+    else: LABEL_F = LABEL
+    with open(f'/workspace/rudra-game/tests/results_{LABEL_F}.txt', 'w') as f:
         for n, ok, info in RES: f.write(('PASS ' if ok else 'FAIL ') + n + ('  ' + str(info) if info else '') + '\n')
         f.write(summ + '\n')
     sys.exit(1 if fail else 0)

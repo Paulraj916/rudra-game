@@ -12,6 +12,7 @@ const RT = (() => {
   if (touch) rs = Math.min(rs, 1);              // phones/tablets: cap fill-rate
   if (Q.get('rs')) rs = parseFloat(Q.get('rs'));
   let tier = rs > 1.1 ? 'hi' : 'lo';
+  if (window.RUDRA_TIER) tier = window.RUDRA_TIER;   // the Android app ships only the lo tier
   if (Q.get('tier')) tier = Q.get('tier');
   return {
     dpr, touch, rs, tier, ts: tier === 'hi' ? 0.5 : 1,   // ts: world units per texture pixel

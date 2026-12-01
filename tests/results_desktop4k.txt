@@ -2,45 +2,45 @@ PASS desktop4k title screen
 PASS desktop4k story cutscene plays
 PASS desktop4k skip cutscenes -> chapter 1
 PASS desktop4k no on-screen buttons on desktop
-PASS desktop4k pause freezes the game and resume continues it  2.15 2.15 2.35
-FAIL desktop4k death -> respawn with a life lost
-FAIL desktop4k last life -> game over screen
+PASS desktop4k pause freezes the game and resume continues it  2.25 2.25 2.95
+PASS desktop4k death -> respawn with a life lost
+PASS desktop4k last life -> game over screen
 PASS desktop4k retry from game over
 PASS desktop4k chapter select + settings (volume)
 PASS desktop4k ch1 loads  DHARAVI ROOFTOPS
-FAIL desktop4k ch1 arena 1 (spawned 3, real-input score 0)
-FAIL desktop4k ch1 fall into pit -> respawn on safe ground  hp=90
+PASS desktop4k ch1 arena 1 (spawned 3, real-input score 180)
+PASS desktop4k ch1 fall into pit -> respawn on safe ground  hp=80
 PASS desktop4k ch1 boss intro card -> fight  pappu
 PASS desktop4k ch1 boss uses 3 distinct attacks + 3 phases  ['Belly Rush', 'Cleaver Chop', 'Overhead Smash']
 PASS desktop4k ch1 boss dies (real hits) -> ChapterComplete
 PASS desktop4k ch2 loads  FREIGHT TRAIN
-FAIL desktop4k ch2 arena 1 (spawned 3, real-input score 0)
+PASS desktop4k ch2 arena 1 (spawned 3, real-input score 220)
 PASS desktop4k ch2 boss intro card -> fight  kesar
-FAIL desktop4k ch2 boss uses 3 distinct attacks + 3 phases  ['Dynamite', 'Rifle Shot']
-PASS desktop4k ch2 boss dies (forced) -> ChapterComplete
+PASS desktop4k ch2 boss uses 3 distinct attacks + 3 phases  ['Dynamite', 'Rifle Butt', 'Rifle Shot']
+PASS desktop4k ch2 boss dies (real hits) -> ChapterComplete
 PASS desktop4k ch3 loads  THAR DESERT FORT
-FAIL desktop4k ch3 arena 1 (spawned 3, real-input score 0)
-FAIL desktop4k ch3 fall into pit -> respawn on safe ground  hp=91
+PASS desktop4k ch3 arena 1 (spawned 3, real-input score 270)
+PASS desktop4k ch3 fall into pit -> respawn on safe ground  hp=80
 PASS desktop4k ch3 boss intro card -> fight  rani
 PASS desktop4k ch3 boss uses 3 distinct attacks + 3 phases  ['Twin Talwars', 'Whip Crack', 'Whirlwind']
-PASS desktop4k ch3 boss dies (forced) -> ChapterComplete
+PASS desktop4k ch3 boss dies (real hits) -> ChapterComplete
 PASS desktop4k ch4 loads  SHIPBREAKING YARD
-FAIL desktop4k ch4 arena 1 (spawned 3, real-input score 0)
-FAIL desktop4k ch4 fall into pit -> respawn on safe ground  hp=91
+PASS desktop4k ch4 arena 1 (spawned 3, real-input score 230)
+PASS desktop4k ch4 fall into pit -> respawn on safe ground  hp=80
 PASS desktop4k ch4 boss intro card -> fight  lohar
 PASS desktop4k ch4 boss uses 3 distinct attacks + 3 phases  ['Bull Charge', 'Chainsaw Sweep', 'Ground Breaker']
 PASS desktop4k ch4 boss dies (real hits) -> ChapterComplete
 PASS desktop4k ch5 loads  GHATS OF VARANASI
-FAIL desktop4k ch5 arena 1 (spawned 3, real-input score 0)
-FAIL desktop4k ch5 fall into pit -> respawn on safe ground  hp=90
+PASS desktop4k ch5 arena 1 (spawned 3, real-input score 60)
+PASS desktop4k ch5 fall into pit -> respawn on safe ground  hp=80
 PASS desktop4k ch5 boss intro card -> fight  aghori
 PASS desktop4k ch5 boss uses 3 distinct attacks + 3 phases  ['Fire Trident', 'Pyre Eruption', 'Skull Spirits']
 PASS desktop4k ch5 boss dies (real hits) -> ChapterComplete
 PASS desktop4k ch6 loads  SYNDICATE TOWER
-FAIL desktop4k ch6 arena 1 (spawned 3, real-input score 0)
-FAIL desktop4k ch6 fall into pit -> respawn on safe ground  hp=83
+PASS desktop4k ch6 arena 1 (spawned 3, real-input score 550)
+PASS desktop4k ch6 fall into pit -> respawn on safe ground  hp=80
 PASS desktop4k ch6 boss intro card -> fight  vikram
 PASS desktop4k ch6 boss uses 3 distinct attacks + 3 phases  ['Golden Revolver', 'Grenade', 'Sword Cane']
-PASS desktop4k ch6 boss dies (forced) -> Victory
+PASS desktop4k ch6 boss dies (real hits) -> Victory
 PASS desktop4k zero console errors
-desktop4k 3840x2160: 31/45 passed; fps samples [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7]
+desktop4k 3840x2160: 45/45 passed; fps samples [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 5, 6]; wall-clock stretch x4.2
