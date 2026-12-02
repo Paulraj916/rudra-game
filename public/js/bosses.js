@@ -77,6 +77,21 @@ class Boss extends Enemy {
       }
       case 'attack': this.updBossAttack(dt); break;
       case 'hurt': this.vx *= 0.85; if (this.st > 0.4) this.setState('idle'); break;
+      case 'grabbed': this.vx = 0; this.vy = 0; if (this.holder) { this.x = this.holder.x + this.holder.facing * 110; this.y = this.holder.y; } this.sync(); return;
+      case 'thrown':
+        sc.thrownHits(this);
+        if (this.onGround && this.st > 0.15) {
+          this.slamFx(); this.landed = true;
+          this.damage(Math.round(this.hpMax * 0.08), -this.thrownDir, { thrown: true });
+          this.landed = false;
+          if (!this.dead && this.state === 'thrown') this.goDown(true);
+        }
+        break;
+      case 'down':
+        this.vx *= 0.82;
+        if (this.st > 0.16 && this.curAnim === this.key + '_kland') this.play('klie');
+        if (this.st > 1.1) { this.setState('idle'); this.cd = 0.6; this.inv = 0.3; }
+        break;
       case 'taunt':
         this.vx = 0;
         if (this.st > 1.3) { this.inv = 0; this.setState('idle'); this.cd = 0.4; }
@@ -84,7 +99,7 @@ class Boss extends Enemy {
       case 'dead': this.vx *= 0.92; break;
     }
     stepBody(sc, this, dt);
-    if (this.state !== 'dead') { const [mn, mx] = this.bounds(); this.x = clamp(this.x, mn, mx); }
+    if (this.state !== 'dead') { const [mn, mx] = this.bounds(); if (this.state === 'thrown' && (this.x <= mn || this.x >= mx)) this.vx = 0; this.x = clamp(this.x, mn, mx); }
     if (this.state === 'taunt' && this.phase >= 2) this.sp.setTint(Math.floor(this.st * 10) % 2 ? 0xff6050 : 0xffffff);
     this.sync();
   }
@@ -149,8 +164,8 @@ class Boss extends Enemy {
     const frac = this.hp / this.hpMax;
     if (this.hp <= 0) { this.die(dir); return; }
     const want = frac < 0.34 ? 2 : frac < 0.67 ? 1 : 0;
-    if (want > this.phase) { this.phase = want; this.pIdx = 0; this.setState('taunt'); this.inv = 1.3; this.play(this.man.anims.taunt ? 'taunt' : 'idle', true); Snd.sfx('roar', 1); this.sc.fx.shake(0.014, 500); this.sc.onBossPhase(this); return; }
-    if (this.poise > 70 && this.state !== 'attack') { this.poise = 0; this.face(-dir); this.vx = dir * 260; this.setState('hurt'); this.play('hurt', true); }
+    if (want > this.phase) { this.sp.setVisible(true); this.hidden = false; this.phase = want; this.pIdx = 0; this.setState('taunt'); this.inv = 1.3; this.play(this.man.anims.taunt ? 'taunt' : 'idle', true); Snd.sfx('roar', 1); this.sc.fx.shake(0.014, 500); this.sc.onBossPhase(this); return; }
+    if (this.poise > 70 && !['attack', 'grabbed', 'thrown', 'down'].includes(this.state)) { this.poise = 0; this.face(-dir); this.vx = dir * 260; this.setState('hurt'); this.play('hurt', true); this.staggerT = this.sc.simT; }
   }
   die(dir) {
     if (this.dead) return;
@@ -159,5 +174,16 @@ class Boss extends Enemy {
     this.sc.cameras.main.flash(250, 200, 30, 20);
     this.sc.onBossDead(this);
   }
-  grabbed() {} thrown() {} finished() {} enterStun() {}
+  // grab & throw is only allowed while staggered (just after a poise break) or in the last, enraged phase
+  grabbable() {
+    if (this.dead || this.grabCD > this.sc.simT || ['intro', 'taunt', 'attack', 'thrown', 'down', 'grabbed'].includes(this.state)) return false;
+    return this.state === 'hurt' || this.sc.simT - (this.staggerT || -9) < 1.0 || this.phase >= 2;
+  }
+  grabbed(h) { this.setState('grabbed'); this.holder = h; this.hidden = true; this.sp.setVisible(false); this.vx = 0; }
+  thrown(h, dir, weak) {
+    this.hidden = false; this.sp.setVisible(true); this.holder = null; this.x = h.x + dir * 170; this.y = h.y - 90;
+    this.vx = dir * (weak ? 350 : 900); this.vy = weak ? -280 : -560; this.thrownDir = dir; this.face(-dir);
+    this.setState('thrown'); this.play('kfly', true); this.hitList = new Set(); this.grabCD = this.sc.simT + 7;
+  }
+  finished() {} enterStun() {}
 }

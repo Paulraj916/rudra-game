@@ -325,3 +325,14 @@ Also not in the share: a **label-free dacoit sheet**, and **layered** (far / mid
 ## Contact sheet
 
 `_contact_sheet.jpg` — 1960×2676, thumbnails of all 39 images with filenames and pixel sizes.
+
+---
+
+## Added 2026-12-02: grab & throw sheets (`grab_throw/`)
+
+| File | Size | Contents |
+|---|---|---|
+| `grab_throw/gang_grab_throw.png` | 1536×1024, white bg | 6 rows (chain goon, lathi thug, knife gangster, dacoit rifleman, bald bouncer, suit gunman). Each row has the enemy idle, Rudra's grab sequence with the enemy (reach, clinch ×2, lift, overhead, carry), Rudra's throw follow-through, then the enemy airborne, tumbling, landing and lying. No text. |
+| `grab_throw/boss_grab_throw.png` | 1536×1024, cream paper bg, thin row dividers | 6 rows (Pappu, Kesar, Rani, Lohar, Aghori, Vikram). Each row has a square boss portrait with no name plate, the boss idle, the same grab/throw sequence with Rudra, then the boss airborne, tumbling, landing and lying. No text. |
+
+The game uses all of it. `tools/grab_seg.py` and `tools/grab_build.py` segment and matte the frames (white or cream paper, divider lines and ground-shadow strokes removed), apply a 4× Real-ESRGAN upscale, and normalise the scale (Rudra matches the existing hero sprite, and victims match their own idle). They write `p0`–`p5`, `pt` and `k0`–`k3` into each character's atlas, and save the six portraits as `portrait_<boss>.webp`. The idle column is used only as a scale reference.

@@ -2,7 +2,7 @@
 // ---------- audio: music + sfx with volume settings ----------
 const SFX_KEYS = ['blade_clang', 'bone', 'chain', 'chainsaw', 'empty', 'explosion', 'finisher', 'fire', 'grunt_enemy', 'grunt_enemy2',
   'grunt_hero', 'grunt_hero2', 'gun', 'heartbeat', 'hit1', 'hit2', 'hit3', 'jump', 'land', 'pickup', 'pickup_hp', 'rage', 'revolver',
-  'rifle', 'roar', 'roll', 'scream', 'slash1', 'slash2', 'slash3', 'sting_gameover', 'sting_victory', 'throw', 'ui_back', 'ui_move', 'ui_ok', 'whip'];
+  'rifle', 'roar', 'roll', 'scream', 'slash1', 'slash2', 'slash3', 'sting_gameover', 'sting_victory', 'throw', 'slam', 'grab', 'ui_back', 'ui_move', 'ui_ok', 'whip'];
 const MUSIC_KEYS = ['music_menu', 'music_chapter', 'music_boss'];
 const Snd = {
   game: null, cur: null, curKey: null, last: {},

@@ -45,3 +45,10 @@ CHARS={
     'idle':(R(0,3),6,True),'walk':(R(4,11),10,True),'atkA':(R(12,19),13,False),'atkB':(R(20,27),14,False),
     'atkC':([28,29,30,31,32,35],11,False),'hurt':([37,38],10,False),'death':(R(39,50),9,False)},vfx={'boom2':[33,34]},fix={30:'main',31:'main'}),
 }
+# Grab/throw sheet frames (tools/grab_build.py writes p0-p5, pt, k0-k3 into work/frames/<char>/ AFTER build_sprites.py).
+# p*: Rudra + this character as one combined sprite (Rudra on the left, facing RIGHT); pt: Rudra throw follow-through;
+# k*: this character airborne / tumbling / landing / lying (flipped at build so they face RIGHT like every atlas frame).
+GRAB_ANIMS={'pgrab':(['p0','p1','p2'],12,False),'phold':(['p1','p2'],4,True),'plift':(['p3','p4','p5'],10,False),
+            'pthrow':(['pt'],1,False),'kfly':(['k0','k1'],7,True),'kland':(['k2'],1,False),'klie':(['k3'],1,False)}
+GRAB_CHARS=['chain','lathi','knife','dacoit','bouncer','gunman','pappu','kesar','rani','lohar','aghori','vikram']
+GANG_DEATH=(['k1','k2','k3'],8,False)    # gang enemies: the new tumble/land/lying frames are also their death

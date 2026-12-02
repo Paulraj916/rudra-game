@@ -1,29 +1,29 @@
-ch1 hero run LEFT : vx=-540 facing=-1 pixels=-1 (-0.729) | slash hero_atk1 pixels=-1 OK
-ch1 hero run RIGHT: vx=+539 facing=+1 pixels=+1 (0.758) | slash hero_atk1 pixels=+1 OK
+ch1 hero run LEFT : vx=-540 facing=-1 pixels=-1 (-0.895) | slash hero_atk1 pixels=-1 OK
+ch1 hero run RIGHT: vx=+540 facing=+1 pixels=+1 (0.895) | slash hero_atk1 pixels=+1 OK
 ch1 hero run LEFT : vx=-540 facing=-1 pixels=-1 (-0.777) | slash hero_atk1 pixels=-1 OK
-ch1 live-fight moonwalk check: 75 walking samples, 0 facing against movement -> OK
-ch1 chain    from right: walk(approach) vx=-219 facing=-1 pixels=-1 (-0.462) OK | attack chain_attack facing=-1 pixels=-1 toward-hero=yes OK
-ch1 chain    from left : walk(approach) vx=+221 facing=+1 pixels=+1 (0.545) OK | attack chain_attack facing=+1 pixels=+1 toward-hero=yes OK
-ch1 lathi    from right: walk(approach) vx=-165 facing=-1 pixels=-1 (-0.592) OK | attack lathi_attack facing=-1 pixels=-1 toward-hero=yes OK
-ch1 lathi    from left : walk(approach) vx=+165 facing=+1 pixels=+1 (0.651) OK | attack lathi_attack facing=+1 pixels=+1 toward-hero=yes OK
-ch1 knife    from right: walk(approach) vx=-312 facing=-1 pixels=-1 (-0.788) OK | attack knife_attack facing=-1 pixels=-1 toward-hero=yes OK
-ch1 knife    from left : walk(approach) vx=+277 facing=+1 pixels=+1 (0.788) OK | attack knife_attack facing=+1 pixels=+1 toward-hero=yes OK
+ch1 live-fight moonwalk check: 71 walking samples, 0 facing against movement -> OK
+ch1 chain    from right: walk(approach) vx=-234 facing=-1 pixels=-1 (-0.462) OK | attack chain_attack facing=-1 pixels=-1 toward-hero=yes OK
+ch1 chain    from left : walk(approach) vx=+216 facing=+1 pixels=+1 (0.545) OK | attack chain_attack facing=+1 pixels=+1 toward-hero=yes OK
+ch1 lathi    from right: walk(approach) vx=-188 facing=-1 pixels=-1 (-0.651) OK | attack lathi_attack facing=-1 pixels=-1 toward-hero=yes OK
+ch1 lathi    from left : walk(approach) vx=+185 facing=+1 pixels=+1 (0.592) OK | attack lathi_attack facing=+1 pixels=+1 toward-hero=yes OK
+ch1 knife    from right: walk(approach) vx=-289 facing=-1 pixels=-1 (-0.73) OK | attack knife_attack facing=-1 pixels=-1 toward-hero=yes OK
+ch1 knife    from left : walk(approach) vx=+258 facing=+1 pixels=+1 (0.73) OK | attack knife_attack facing=+1 pixels=+1 toward-hero=yes OK
 ch1 pappu    from right: walk(approach) vx=-230 facing=-1 pixels=-1 (-0.64) OK | attack pappu_atkA facing=-1 pixels=-1 toward-hero=yes OK
 ch1 pappu    from left : walk(approach) vx=+230 facing=+1 pixels=+1 (0.64) OK | attack pappu_atkA facing=+1 pixels=+1 toward-hero=yes OK
-ch2 dacoit   from right: walk(approach) vx=-192 facing=-1 pixels=-1 (-0.84) OK | attack dacoit_attack facing=-1 pixels=-1 toward-hero=yes OK
-ch2 dacoit   from left : walk(approach) vx=+182 facing=+1 pixels=+1 (0.691) OK | attack dacoit_attack facing=+1 pixels=+1 toward-hero=yes OK
+ch2 dacoit   from right: walk(approach) vx=-187 facing=-1 pixels=-1 (-0.692) OK | attack dacoit_attack facing=-1 pixels=-1 toward-hero=yes OK
+ch2 dacoit   from left : walk(approach) vx=+174 facing=+1 pixels=+1 (0.623) OK | attack dacoit_attack facing=+1 pixels=+1 toward-hero=yes OK
 ch2 kesar    from right: walk(approach) vx=-240 facing=-1 pixels=-1 (-0.417) OK | attack kesar_atkA facing=-1 pixels=-1 toward-hero=yes OK
 ch2 kesar    from left : walk(approach) vx=+240 facing=+1 pixels=+1 (0.417) OK | attack kesar_atkA facing=+1 pixels=+1 toward-hero=yes OK
-ch3 bouncer  from right: walk(approach) vx=-140 facing=-1 pixels=-1 (-0.868) OK | attack bouncer_attack facing=-1 pixels=-1 toward-hero=yes OK
-ch3 bouncer  from left : walk(approach) vx=+152 facing=+1 pixels=+1 (0.868) OK | attack bouncer_attack facing=+1 pixels=+1 toward-hero=yes OK
-ch3 rani     from right: walk(approach) vx=-300 facing=-1 pixels=-1 (-0.358) OK | attack rani_atkA facing=-1 pixels=-1 toward-hero=yes OK
+ch3 bouncer  from right: walk(approach) vx=-152 facing=-1 pixels=-1 (-0.702) OK | attack bouncer_attack facing=-1 pixels=-1 toward-hero=yes OK
+ch3 bouncer  from left : walk(approach) vx=+136 facing=+1 pixels=+1 (0.702) OK | attack bouncer_attack facing=+1 pixels=+1 toward-hero=yes OK
+ch3 rani     from right: walk(approach) vx=-300 facing=-1 pixels=-1 (-0.36) OK | attack rani_atkA facing=-1 pixels=-1 toward-hero=yes OK
 ch3 rani     from left : walk(approach) vx=+300 facing=+1 pixels=+1 (0.36) OK | attack rani_atkA facing=+1 pixels=+1 toward-hero=yes OK
-ch4 gunman   from right: walk(approach) vx=-251 facing=-1 pixels=-1 (-1.049) OK | attack gunman_attack facing=-1 pixels=-1 toward-hero=yes OK
-ch4 gunman   from left : walk(approach) vx=+238 facing=+1 pixels=+1 (0.926) OK | attack gunman_attack facing=+1 pixels=+1 toward-hero=yes OK
+ch4 gunman   from right: walk(approach) vx=-252 facing=-1 pixels=-1 (-0.876) OK | attack gunman_attack facing=-1 pixels=-1 toward-hero=yes OK
+ch4 gunman   from left : walk(approach) vx=+211 facing=+1 pixels=+1 (1.004) OK | attack gunman_attack facing=+1 pixels=+1 toward-hero=yes OK
 ch4 lohar    from right: walk(approach) vx=-210 facing=-1 pixels=-1 (-0.737) OK | attack lohar_atkA facing=-1 pixels=-1 toward-hero=yes OK
 ch4 lohar    from left : walk(approach) vx=+210 facing=+1 pixels=+1 (0.737) OK | attack lohar_atkA facing=+1 pixels=+1 toward-hero=yes OK
-ch5 aghori   from right: walk(retreat) vx=+176 facing=+1 pixels=+1 (0.602) OK | attack aghori_atkA facing=-1 pixels=-1 toward-hero=yes OK
-ch5 aghori   from left : walk(retreat) vx=-176 facing=-1 pixels=-1 (-0.602) OK | attack aghori_atkA facing=+1 pixels=+1 toward-hero=yes OK
+ch5 aghori   from right: walk(retreat) vx=+176 facing=+1 pixels=+1 (0.63) OK | attack aghori_atkA facing=-1 pixels=-1 toward-hero=yes OK
+ch5 aghori   from left : walk(retreat) vx=-176 facing=-1 pixels=-1 (-0.63) OK | attack aghori_atkA facing=+1 pixels=+1 toward-hero=yes OK
 ch6 vikram   from right: walk(approach) vx=-260 facing=-1 pixels=-1 (-0.55) OK | attack vikram_atkA facing=-1 pixels=-1 toward-hero=yes OK
-ch6 vikram   from left : walk(approach) vx=+260 facing=+1 pixels=+1 (0.382) OK | attack vikram_atkA facing=+1 pixels=+1 toward-hero=yes OK
+ch6 vikram   from left : walk(approach) vx=+260 facing=+1 pixels=+1 (0.55) OK | attack vikram_atkA facing=+1 pixels=+1 toward-hero=yes OK
 RESULT PASS

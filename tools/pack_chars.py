@@ -1,7 +1,7 @@
 import sys, os, json
 from PIL import Image
 sys.path.insert(0,os.path.dirname(__file__))
-from chars import CHARS
+from chars import CHARS, GRAB_ANIMS, GRAB_CHARS, GANG_DEATH
 from pack import TIERS, trim, save_multiatlas, PUB
 FR='/workspace/rudra-game/work/frames'
 def run(names):
@@ -24,7 +24,11 @@ def run(names):
                 frames['f'+str(k)]=(t,ox,oy,round(cellW*mult),round(cellH*mult))
             pages=save_multiatlas(n,frames,tier,'chars')
             print(n,tier,'pages',pages,flush=True)
-        anims={a:{'frames':['f'+str(k) for k in fl],'fps':fps,'loop':loop} for a,(fl,fps,loop) in cfg['anims'].items()}
+        A=dict(cfg['anims'])
+        if n in GRAB_CHARS and 'p0' in meta['frames']:
+            A.update(GRAB_ANIMS)
+            if n in ('chain','lathi','knife','dacoit','bouncer','gunman'): A['death']=GANG_DEATH
+        anims={a:{'frames':['f'+str(k) for k in fl],'fps':fps,'loop':loop} for a,(fl,fps,loop) in A.items()}
         man[n]={'cellW':cellW,'cellH':cellH,'ox':0.5,'oy':round(top/cellH,4),'H':cfg['H'],'anims':anims,
                 'vfx':{v:['f'+str(k) for k in fl] for v,fl in cfg.get('vfx',{}).items()}}
     json.dump(man,open(man_path,'w'),indent=1)

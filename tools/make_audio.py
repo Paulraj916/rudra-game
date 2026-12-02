@@ -225,7 +225,19 @@ def make_sfx():
     sfx('heartbeat',np.concatenate([dhol_bass(0.25,0.7),np.zeros(int(0.05*SR)),dhol_bass(0.35,0.65)]),0.6)
     sfx('throw',whoosh(0.4,200,1200),0.7)
     sfx('empty',tabla_ka(0.08)*0.6,0.4)
+def make_grab_sfx():
+    # body slam: low dhol thump + dirt crunch + short bone crack; grab: cloth/flesh clinch
+    d=0.7; n=int(d*SR); x=t(d)
+    thump=1.4*np.sin(2*np.pi*(48+90*np.exp(-x*30))*x)*env(n,0.0008,0.18)+0.9*dhol_bass(d,0.55)[:n]
+    dirt=0.8*lowp(noise(n),2200)*env(n,0.001,0.09)+0.35*bp(noise(n),2000,7000)*env(n,0.004,0.05)
+    crack=np.zeros(n)
+    for k in range(5):
+        i=int((0.012+k*0.011)*SR); m=int(0.008*SR); crack[i:i+m]+=hp(noise(m),1800)*np.exp(-np.arange(m)/SR/0.002)*(1-k/6)
+    sfx('slam',sat(thump+dirt+0.8*crack,1.8),0.95)
+    d=0.3; n=int(d*SR)
+    sfx('grab',sat(0.9*bp(noise(n),250,1800)*env(n,0.004,0.07)+0.6*np.sin(2*np.pi*90*t(d))*env(n,0.002,0.06),1.5),0.7)
 if __name__=='__main__':
     import sys
-    if 'music' not in sys.argv[1:]: make_sfx()
+    if 'grab' in sys.argv[1:]: make_grab_sfx(); print('done'); sys.exit(0)
+    if 'music' not in sys.argv[1:]: make_sfx(); make_grab_sfx()
     make_music(); print('done')

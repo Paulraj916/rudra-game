@@ -26,7 +26,11 @@ class HUDScene extends Phaser.Scene {
     const bb = this.add.image(W / 2, H - 70, 'ui', 'bossbar').setScale(s * 0.95).setTint(0x302020);
     this.bossFill = this.add.image(W / 2, H - 70, 'ui', 'bossbar').setScale(s * 0.95);
     this.bossName = txt(this, W / 2 + 40, H - 128, '', 40, { color: '#f0d4a0' });
-    this.bossCont.add([bb, this.bossFill, this.bossName]);
+    // boss portrait (from the grab/throw sheet, no name plate) left of the bar
+    const bw = bb.displayWidth; this.bossPorX = W / 2 - bw / 2 - 105;
+    this.bossPor = this.add.image(this.bossPorX, H - 92, 'ui', 'portrait').setVisible(false);
+    this.bossPorF = this.add.image(this.bossPorX, H - 92, 'ui', 'pframe').setScale(s * 0.62).setVisible(false);
+    this.bossCont.add([bb, this.bossFill, this.bossName, this.bossPor, this.bossPorF]);
     this.atkTxt = txt(this, W / 2, H - 180, '', 34, { color: '#ffb080' }).setAlpha(0);
     this.cardC = this.add.container(0, 0).setVisible(false).setDepth(10);
     this.fps = RT.fps || RT.test ? txt(this, W - 20, H - 20, '', 22, { ox: 1, oy: 1, color: '#9f9' }) : null;
@@ -53,6 +57,7 @@ class HUDScene extends Phaser.Scene {
     this.ammoTxt.setText(String(h.ammo)); this.lives.setText('LIVES x' + h.lives);
     this.score.setText(String(h.score));
     if (h.combo >= 2) this.combo.setText('COMBO x' + h.combo).setAlpha(1).setScale(1 + Math.min(0.4, h.combo * 0.02)); else this.combo.setAlpha(Math.max(0, this.combo.alpha - 0.05));
+    if (g.boss && this.bossPorKey !== g.boss.type) this.setBossPortrait(g.boss.type);
     if (g.boss && !g.boss.dead && g.boss.state !== 'intro') { this.bossCont.setVisible(true); this.crop(this.bossFill, g.boss.hp / g.boss.hpMax, this.bossW, 0.16); }
     if (this.fps) this.fps.setText(Math.round(this.game.loop.actualFps) + ' fps');
   }
@@ -73,6 +78,7 @@ class HUDScene extends Phaser.Scene {
     this.tweens.add({ targets: c, alpha: 0, delay: RT.test ? 200 : 1800, duration: 500, onComplete: () => c.setVisible(false) });
   }
   bossIntro(k) {
+    this.setBossPortrait(k);
     const B = BOSSES[k]; const c = this.cardC; c.removeAll(true); c.setVisible(true).setAlpha(1);
     const dim = this.add.rectangle(W / 2, H / 2, W, H, 0x000000, 0.55);
     const st = this.add.image(W * 0.6, H * 0.5, 'ui', 'stroke').setScale(RT.ts * 2.1, RT.ts * 2.6).setAlpha(0.95);
@@ -87,6 +93,13 @@ class HUDScene extends Phaser.Scene {
     const b = txt(this, W * 0.62, H * 0.26, 'BOSS', 56, { color: '#ff3b1f', ls: 14 });
     c.add([dim, st, por, fr, b, n, t, l]);
     c.x = 300; this.tweens.add({ targets: c, x: 0, duration: 300, ease: 'Cubic.easeOut' });
+  }
+  setBossPortrait(k) {
+    this.bossPorKey = k;
+    const slot = 'portrait_' + k;
+    if (!this.textures.exists(slot)) { this.bossPor.setVisible(false); this.bossPorF.setVisible(false); return; }
+    this.bossPor.setTexture(slot).setDisplaySize(150, 150).setVisible(true);
+    this.bossPorF.setDisplaySize(186, 186).setVisible(true);
   }
   endIntro() { this.tweens.add({ targets: this.cardC, alpha: 0, duration: 300, onComplete: () => this.cardC.setVisible(false) }); }
 }

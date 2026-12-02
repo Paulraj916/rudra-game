@@ -90,7 +90,8 @@ class Hero extends Fighter {
     this.hw = 68;
   }
   get busy() { return !['idle', 'move', 'air'].includes(this.state); }
-  setState(s) { this.state = s; this.st = 0; this.hitSet = new Set(); }
+  setState(s) { if (this.state === 'grab' && s !== 'grab') this.pairHide(); this.state = s; this.st = 0; this.hitSet = new Set(); }
+  sync() { super.sync(); this.syncPair(); }
   input() {
     const sc = this.sc; const C = Ctl;
     const now = sc.simT;
@@ -187,22 +188,57 @@ class Hero extends Fighter {
     this.ammo--; Snd.sfx('gun', 0.8); sc.fx.muzzle(this.x + this.facing * 185, this.y - 245, this.facing); sc.fx.shake(0.004, 80);
     sc.heroShot(this);
   }
+  // ---- grab & throw: Rudra + victim play as ONE combined sprite from the victim's atlas (p0-p5, pt) ----
   tryGrab() {
-    const e = this.sc.nearestEnemy(this, 235, true);
-    if (!e || e.boss || e.state === 'thrown' || !e.onGround) return false;
+    const sc = this.sc;
+    if (!this.onGround) return false;
+    const e = sc.nearestEnemy(this, 235, true, x => !x.boss || x.grabbable());
+    if (!e || e.state === 'thrown' || e.state === 'down' || !e.onGround) return false;
     this.face(e.x - this.x); this.victim = e; e.grabbed(this);
-    this.setState('grab'); this.play('grab', true); this.punches = 0; Snd.sfx('grunt_hero', 0.6);
+    this.setState('grab'); this.punches = 0; this.gStep = 'grab'; this.gT = 0;
+    Snd.sfx('grab', 0.9); Snd.sfx('grunt_hero', 0.6);
+    if (!this.pairShow(e, 'pgrab')) this.play('grab', true);
     return true;
   }
+  pairShow(e, a) {
+    const sc = this.sc, man = M[e.key];
+    if (!man || !man.anims[a]) { this.pairHide(); return false; }
+    makeAnims(sc, e.key);
+    if (!this.pair) this.pair = sc.add.sprite(this.x, this.y, e.key, man.anims[a].frames[0]).setScale(RT.ts);
+    else this.pair.setTexture(e.key, man.anims[a].frames[0]);
+    this.pair.setOrigin(0.5, man.oy).setVisible(true).play(e.key + '_' + a);
+    this.pairAnim = a; this.sp.setVisible(false); this.syncPair();
+    return true;
+  }
+  pairHide() { if (this.pair) this.pair.setVisible(false); this.pairAnim = null; if (this.state !== 'fallen') this.sp.setVisible(true); }
+  syncPair() {
+    const p = this.pair; if (!p || !p.visible) return;
+    p.setPosition(this.x, this.y).setFlipX(this.facing < 0).setDepth(this.sp.depth);      // pair frames face RIGHT like every atlas frame
+    if (this.hitFlash > 0) p.setTintFill(0xffffff); else p.clearTint();
+  }
   updGrab(dt) {
-    const e = this.victim; this.vx = 0;
-    if (!e || e.dead) { this.setState('idle'); return; }
-    if (this.want('light') && this.punches < 3) { this.punches++; Snd.sfx('hit' + (1 + this.punches % 3), 0.8); this.sc.fx.blood(this.x + this.facing * 90, this.y - 180, this.facing, 0.5); this.sc.fx.stop(0.05); e.hp -= 7; this.sc.addCombo(); }
-    const thr = this.want('grab') || this.want('heavy') || this.st > 1.7 || this.punches >= 3 && this.st > 0.9;
-    if (thr || e.hp <= 0) {
-      if (this.inAx) this.face(this.inAx);
-      this.setState('throw'); this.play('throw', true); Snd.sfx('throw', 0.9); Snd.sfx('grunt_hero2', 0.6);
-      e.thrown(this, this.facing); this.victim = null;
+    const e = this.victim, sc = this.sc; this.vx = 0; this.gT += dt;
+    if (this.gStep === 'release') { if (this.gT > 0.3) { this.setState('idle'); this.play('idle', true); } return; }
+    if (!e || e.dead) { this.victim = null; this.setState('idle'); return; }
+    if (this.gStep === 'grab' || this.gStep === 'hold') {
+      if (this.pairAnim === 'pgrab' && !this.pair.anims.isPlaying) { this.pairShow(e, 'phold'); this.gStep = 'hold'; }
+      if (this.want('light') && this.punches < 3) {
+        this.punches++; Snd.sfx('hit' + (1 + this.punches % 3), 0.8); sc.fx.blood(this.x + this.facing * 120, this.y - 230, this.facing, 0.5); sc.fx.stop(0.05);
+        e.hp = e.boss ? Math.max(1, e.hp - 7) : e.hp - 7; sc.addCombo();
+      }
+      const thr = this.want('grab') || this.want('heavy') || this.st > 1.7 || (this.punches >= 3 && this.st > 0.9) || e.hp <= 0;
+      if (thr && this.st > 0.15) {
+        if (this.inAx) this.face(this.inAx);
+        this.gStep = 'lift'; this.gT = 0; Snd.sfx('grunt_hero2', 0.7);
+        if (!this.pairShow(e, 'plift')) this.play('lift', true);
+      }
+    } else if (this.gStep === 'lift') {
+      if ((this.pair && this.pairAnim === 'plift' && !this.pair.anims.isPlaying) || this.gT > 0.42) {
+        this.gStep = 'release'; this.gT = 0;
+        if (!this.pairShow(e, 'pthrow')) this.play('throw', true);
+        Snd.sfx('throw', 1); sc.fx.dust(this.x + this.facing * 70, this.y); sc.fx.shake(0.006, 110);
+        e.thrown(this, this.facing); this.victim = null;
+      }
     }
   }
   tryFinisher(lightOnly) {
@@ -246,7 +282,7 @@ class Hero extends Fighter {
   }
   hurt(dmg, dir, src) {
     if (this.inv > 0 || this.state === 'dead' || this.state === 'fallen' || this.sc.god) return false;
-    if (this.state === 'grab' && this.victim) { this.victim.thrown(this, this.facing, true); this.victim = null; }
+    if (this.state === 'grab') { if (this.victim) this.victim.thrown(this, this.facing, true); this.victim = null; this.pairHide(); }
     this.hp -= dmg; this.rage = Math.min(100, this.rage + dmg * 0.5); this.hitFlash = 3; this.combo = 0;
     this.sc.fx.blood(this.x, this.y - 210, dir, 0.7); Snd.sfx(Math.random() < 0.5 ? 'grunt_hero' : 'grunt_hero2', 0.8); Snd.sfx('hit1', 0.7);
     this.sc.fx.shake(0.007, 140); this.sc.fx.stop(0.05);
@@ -257,7 +293,7 @@ class Hero extends Fighter {
   }
   respawn(x) {
     this.x = x; this.y = GY - 420; this.vx = 0; this.vy = 0; this.inv = 2.2; this.reported = false; this.victim = null; this.fin = null;
-    this.setState('air'); this.play('fall', true); this.sp.setVisible(true);
+    this.setState('air'); this.pairHide(); this.play('fall', true); this.sp.setVisible(true);
     if (this.aura) this.aura.setVisible(false);
   }
 }
@@ -319,7 +355,20 @@ class Enemy extends Fighter {
         break;
       }
       case 'attack': this.updAttack(dt); break;
-      case 'hurt': this.vx *= 0.86; if (this.st > (this.knock ? 0.7 : 0.38) && this.onGround) { this.knock = false; this.setState(this.stun >= 100 ? 'stunned' : 'idle'); if (this.state === 'stunned') this.enterStun(); } break;
+      case 'hurt':
+        this.vx *= 0.86;
+        if (this.knock && this.has('kfly')) {          // knockdown: airborne tumble -> land -> lie -> get up
+          if (!this.onGround) this.play('kfly');
+          else if (this.st > 0.1) { this.knock = false; this.goDown(false); }
+          break;
+        }
+        if (this.st > (this.knock ? 0.7 : 0.38) && this.onGround) { this.knock = false; this.setState(this.stun >= 100 ? 'stunned' : 'idle'); if (this.state === 'stunned') this.enterStun(); }
+        break;
+      case 'down':
+        this.vx *= 0.82;
+        if (this.st > 0.16 && this.curAnim === this.key + '_kland') this.play('klie');
+        if (this.st > this.downT) { this.inv = 0.25; this.setState(this.stun >= 100 ? 'stunned' : 'idle'); if (this.state === 'stunned') this.enterStun(); }
+        break;
       case 'stunned':
         this.vx = 0; this.stunT -= dt;
         if (this.stars) this.stars.setPosition(this.x, this.y - this.H - 10).setRotation(this.st * 4);
@@ -327,9 +376,14 @@ class Enemy extends Fighter {
         break;
       case 'grabbed': this.vx = 0; this.vy = 0; if (this.holder) { this.x = this.holder.x + this.holder.facing * 90; this.y = this.holder.y; } break;
       case 'thrown':
-        this.sp.setRotation(this.sp.rotation + dt * 9 * this.thrownDir);
+        if (!this.has('kfly')) this.sp.setRotation(this.sp.rotation + dt * 9 * this.thrownDir);
         sc.thrownHits(this);
-        if (this.onGround && this.st > 0.15) { this.sp.setRotation(0); sc.fx.dust(this.x, this.y, true); sc.fx.shake(0.008, 140); Snd.sfx('bone', 0.8); this.damage(26, -this.thrownDir, { knock: true, noAnim: true }); if (!this.dead) { this.setState('hurt'); this.knock = true; this.play('hurt', true); } }
+        if (this.onGround && this.st > 0.15) {
+          this.sp.setRotation(0); this.slamFx(); this.landed = true;
+          this.damage(26, -this.thrownDir, { knock: true, noAnim: true });
+          if (!this.dead) { if (this.has('kland')) this.goDown(true); else { this.setState('hurt'); this.knock = true; this.play('hurt', true); } }
+          this.landed = false;
+        }
         break;
       case 'finished': this.vx = 0; break;
       case 'dead':
@@ -384,17 +438,28 @@ class Enemy extends Fighter {
     this.stars.setVisible(true);
   }
   clearStars() { if (this.stars) this.stars.setVisible(false); }
+  has(a) { return !!(this.man.anims[a]); }
+  goDown(hard) {             // land + lie on the ground (new knockdown frames), then get up
+    this.setState('down'); this.play('kland', true); this.downT = hard ? 1.0 : 0.8; this.vy = 0;
+    if (!hard) { this.sc.fx.dust(this.x, this.y); Snd.sfx('land', 0.5); }
+  }
+  slamFx() {
+    const sc = this.sc; Snd.sfx('slam', 1); Snd.sfx('bone', 0.6);
+    sc.fx.dust(this.x, this.y, true); sc.fx.dust(this.x - 90, this.y); sc.fx.dust(this.x + 90, this.y); sc.fx.debris(this.x, this.y - 20, 8);
+    sc.fx.shake(this.boss ? 0.016 : 0.011, this.boss ? 300 : 200);
+  }
   grabbed(h) { this.clearStars(); this.setState('grabbed'); this.holder = h; this.hidden = true; this.sp.setVisible(false); this.sc.dropToken(this); }
   thrown(h, dir, weak) {
-    this.hidden = false; this.sp.setVisible(true); this.holder = null; this.x = h.x + dir * 150; this.y = h.y - 70;
-    this.vx = dir * (weak ? 400 : 1150); this.vy = weak ? -300 : -620; this.thrownDir = dir; this.face(-dir);
-    this.setState('thrown'); this.play('hurt', true); this.hitList = new Set();
+    this.hidden = false; this.sp.setVisible(true); this.holder = null; this.x = h.x + dir * 160; this.y = h.y - 90;
+    this.vx = dir * (weak ? 400 : 1150); this.vy = weak ? -300 : -620; this.thrownDir = dir; this.face(-dir);   // faces the thrower, flies away backwards
+    this.setState('thrown'); this.play(this.has('kfly') ? 'kfly' : 'hurt', true); this.hitList = new Set();
   }
   finished(h) { this.clearStars(); this.setState('finished'); this.play('hurt', true); this.face(h.x - this.x); this.sc.dropToken(this); }
   die(dir, brutal) {
     if (this.dead) return;
     this.dead = true; this.clearStars(); this.sp.setRotation(0); this.hidden = false; this.sp.setVisible(true);
-    this.setState('dead'); this.play('death', true); this.face(-dir); this.vx = dir * (brutal ? 120 : 320); if (!this.onGround) this.vy = Math.min(this.vy, -200);
+    const lying = (this.landed || this.state === 'down') && this.has('klie');
+    this.setState('dead'); this.play(lying ? 'klie' : 'death', true); this.face(-dir); this.vx = lying ? 0 : dir * (brutal ? 120 : 320); if (!this.onGround) this.vy = Math.min(this.vy, -200);
     Snd.sfx(Math.random() < 0.5 ? 'grunt_enemy' : 'grunt_enemy2', 0.8);
     this.sc.fx.blood(this.x, this.y - 150, dir, brutal ? 1.6 : 1.1);
     this.sc.dropToken(this); this.sc.onEnemyKilled(this);

@@ -1,3 +1,10 @@
 {
- "images": {}
+ "images": {
+  "portrait_pappu": "assets/{T}/img/portrait_pappu.webp",
+  "portrait_kesar": "assets/{T}/img/portrait_kesar.webp",
+  "portrait_rani": "assets/{T}/img/portrait_rani.webp",
+  "portrait_lohar": "assets/{T}/img/portrait_lohar.webp",
+  "portrait_aghori": "assets/{T}/img/portrait_aghori.webp",
+  "portrait_vikram": "assets/{T}/img/portrait_vikram.webp"
+ }
 }

@@ -24,6 +24,11 @@ SHEET = {'hero': 'hero_moves', 'chain': 'enemy_chain_goon', 'lathi': 'enemy_lath
          'pappu': 'boss_pappu_shetty', 'kesar': 'boss_kesar_singh', 'rani': 'boss_rani_chandrika', 'lohar': 'boss_lohar',
          'aghori': 'boss_aghori_baba', 'vikram': 'boss_vikram_malhotra'}
 man = json.load(open(f'{ROOT}/public/assets/sprites.json'))
+# grab/throw sheets: paired frames (p*, pt) show Rudra facing RIGHT as drawn; knockdown frames (k*) show the victim
+# facing LEFT toward Rudra on the source sheet (reviewed by eye).
+GRAB_BOX = json.load(open(f'{ROOT}/work/grab/source_boxes.json'))
+GRAB_SHEET = {n: Image.open(f'{ROOT}/source_art/grab_throw/{n}.png').convert('RGB') for n in ('gang_grab_throw', 'boss_grab_throw')}
+def grab_src_facing(k): return L if k.startswith('k') else R
 def atlas_frames(key):
     d = json.load(open(f'{ROOT}/public/assets/lo/chars/{key}.json')); out = {}
     for t in d['textures']:
@@ -47,17 +52,20 @@ for key, M in man.items():
         votes = []
         for fn in d['frames']:
             k = fn[1:]
-            if not k.isdigit(): continue                 # split frames ('34a') are skipped
-            b = boxes[int(k)]; crop = sheet.crop((b[0], b[1], b[2], b[3]))
+            if key in GRAB_BOX and k in GRAB_BOX[key]:
+                g = GRAB_BOX[key]; b = g[k]; crop = GRAB_SHEET[g['sheet']].crop((b[0], b[1], b[2], b[3])); gsrc = grab_src_facing(k)
+            elif not k.isdigit(): continue                 # split frames ('34a') are skipped
+            else: b = boxes[int(k)]; crop = sheet.crop((b[0], b[1], b[2], b[3])); gsrc = None
             a = np.asarray(crop); x0, y0, x1, y1 = content_box(a); crop = crop.crop((x0, y0, x1, y1))
             at = F[fn]; aa = np.asarray(at); x0, y0, x1, y1 = content_box(aa, False); at = at.crop((x0, y0, x1, y1))
             size = (64, int(64 * crop.height / max(1, crop.width))) if crop.width > crop.height else (int(96 * crop.width / max(1, crop.height)), 96)
             size = (max(8, size[0]), max(8, size[1]))
             s = gray_on_white(crop, size); t = gray_on_white(at, size); tm = gray_on_white(at.transpose(Image.FLIP_LEFT_RIGHT), size)
             votes.append(float((s * t).sum() - (s * tm).sum()))      # >0: atlas == source as drawn; <0: atlas == mirrored source
+            vsrc = gsrc
         if not votes: continue
         v = float(np.median(votes)); mirrored = v < 0
-        src = srcF.get(an, R)
+        src = vsrc if vsrc else srcF.get(an, R)
         final = (L if src == R else R) if mirrored else src
         rows.append((key, an, src, 'mirrored' if mirrored else 'as-is', final, round(v, 3)))
         if final != R or abs(v) < 0.02: fails.append(rows[-1])

@@ -14,7 +14,11 @@ A brutal 2D side-scrolling beat-'em-up set across India, inspired by Shank. Buil
 | 5 | Ghats of Varanasi | Aghori Baba | Fire Trident · Skull Spirits (homing) · Pyre Eruption |
 | 6 | Syndicate Tower, Delhi | Vikram "Seth" Malhotra | Golden Revolver · Sword Cane charge · Grenade |
 
-Every boss has an intro card, a health bar and 3 phases (it enrages at 67% and 34%, attacking faster and harder). Enemy types are chain thug, lathi goon, knife man, dacoit rifleman, bouncer brute and gunman, in mixed waves with arena lock-ins, attack tokens (at most 2 attack at once) and ranged enemies that keep their distance.
+Every boss has an intro card with its portrait, a health bar with the portrait beside it, and 3 phases (it enrages at 67% and 34%, attacking faster and harder).
+
+**Grab & throw** works on all 12 characters (6 gang types + 6 bosses), using the dedicated grab/throw sheets. While Rudra holds someone, both are drawn as ONE combined sprite taken from the victim's atlas (reach → clinch → lift → overhead → carry → throw follow-through), and the victim's own sprite is hidden. The thrown victim then uses its own airborne, tumble, land and lying frames. It lands with a body-slam SFX, dust, debris and screen shake, and damages anyone it hits on the way. The same frames are the general knockdown for every enemy and the death animation for gang members. To keep fights fair, a boss can only be grabbed while staggered (within 1 s of a poise break) or in its last, enraged phase, with a 7 s cooldown between throws.
+
+Enemy types are chain thug, lathi goon, knife man, dacoit rifleman, bouncer brute and gunman, in mixed waves with arena lock-ins, attack tokens (at most 2 attack at once) and ranged enemies that keep their distance.
 
 ## Controls
 **Keyboard (desktop has no on-screen buttons)**
@@ -27,7 +31,7 @@ Every boss has an intro card, a health bar and 3 phases (it enrages at 67% and 3
 | Heavy claw uppercut (in the air = ground slam) | K |
 | Pistol (limited ammo, pick up more) | L |
 | Dodge roll (invulnerable) | Shift |
-| Grab, then J to punch / E, K or a direction to throw | E |
+| Grab: Rudra and the enemy play one paired clinch animation. Then J to knee them (×3), and E or K to lift them overhead and throw (hold a direction to pick the side) | E |
 | Rage special (when the meter is full) | Q |
 | Finisher | J or K next to a **stunned** (dazed) enemy |
 | Pause | Esc / P · Mute: M · Menus: arrows + Enter, Backspace = back |
@@ -61,6 +65,7 @@ python3 tools/upscale_all.py         # Real-ESRGAN x4plus_anime_6B (ONNX, CPU) -
 python3 tools/segment.py / chars.py  # cut sprite sheets into frames, matte white backgrounds, normalise height/facing
 python3 tools/pack_chars.py          # pack WebP multiatlases for both tiers + assets/sprites.json
 python3 tools/build_assets.py        # backgrounds, title, cutscene stills, UI, VFX, items, tiles
+python3 tools/grab_build.py          # grab/throw sheets -> paired grab frames, knockdown frames, boss portrait slots (run AFTER build_sprites.py, then pack_chars.py)
 python3 tools/make_audio.py          # generate all SFX + music (ogg + m4a)
 ```
 Text and labels on character sheets (dacoit banners, boss line-up name plates) are never used. Six-in-one chapter composites and the vertical train image are not used. Only the single-scene backgrounds are.
@@ -79,7 +84,7 @@ Optional art is listed in `public/assets/slots.json`. Only listed files are load
 |---|---|---|
 | `cut_ch<N>_start` (N=1..6) | First panel of chapter N's intro cutscene | 16:9, no text. Subtitles are drawn by the game. |
 | `cut_ch<N>_end` (N=1..6) | First panel of chapter N's outro (ch6 = final ending) | same |
-| `portrait_<boss>` (pappu, kesar, rani, lohar, aghori, vikram) | Boss intro card portrait | Transparent PNG/WebP, about 600 px tall. Falls back to the boss idle sprite. |
+| `portrait_<boss>` (pappu, kesar, rani, lohar, aghori, vikram) | Boss intro card + boss health bar portrait | **Filled** from `source_art/grab_throw/boss_grab_throw.png` (square, no name plate). Replace the webp files to change them. |
 
 Cutscene panels: put `cut_ch<N>_start.png` / `cut_ch<N>_end.png` in `source_art/cutscenes/` and run `python3 tools/build_assets.py cutscenes`. It upscales them 4× with Real-ESRGAN, writes both tiers and registers them in `slots.json`.
 
@@ -91,6 +96,7 @@ Serve `public/` on port 8130 (`python3 -m http.server 8130 --directory public`) 
 ```
 python3 tests/facing_atlas.py                        # offline: every atlas frame faces RIGHT vs its source sheet (97 animations)
 python3 tests/facing_play.py                         # runtime pixel test: hero + every enemy/boss walk & attack facing from both sides, moonwalk check
+python3 tests/grab_test.py desktop 1920 1080 shots   # grab & throw for all 12 characters, both directions (pixel facing, hidden victim, boss fairness, slam FX)
 python3 tests/play.py desktop 1920 1080 shots        # full playthrough
 python3 tests/play.py desktop4k 3840 2160 shots
 python3 tests/play.py mobile 844 390 mobile shots

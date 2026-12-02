@@ -2,38 +2,38 @@ PASS mobile title screen
 PASS mobile story cutscene plays
 PASS mobile skip cutscenes -> chapter 1
 PASS mobile touch controls shown on touch device
-PASS mobile joystick moves hero  260->1221
+PASS mobile joystick moves hero  260->1367
 PASS mobile attack button  attack
-PASS mobile pause freezes the game and resume continues it  5.52 5.52 6.29
+PASS mobile pause freezes the game and resume continues it  5.74 5.74 6.39
 PASS mobile death -> respawn with a life lost
 PASS mobile last life -> game over screen
 PASS mobile retry from game over
 PASS mobile chapter select + settings (volume)
 PASS mobile ch1 loads  DHARAVI ROOFTOPS
-PASS mobile ch1 arena 1 (spawned 3, real-input score 150)
+PASS mobile ch1 arena 1 (spawned 3, real-input score 650)
 PASS mobile ch1 fall into pit -> respawn on safe ground  hp=80
 PASS mobile ch1 boss intro card -> fight  pappu
 PASS mobile ch1 boss uses 3 distinct attacks + 3 phases  ['Belly Rush', 'Cleaver Chop', 'Overhead Smash']
 PASS mobile ch1 boss dies (real hits) -> ChapterComplete
 PASS mobile ch2 loads  FREIGHT TRAIN
-PASS mobile ch2 arena 1 (spawned 3, real-input score 970)
+PASS mobile ch2 arena 1 (spawned 3, real-input score 1470)
 PASS mobile ch2 boss intro card -> fight  kesar
 PASS mobile ch2 boss uses 3 distinct attacks + 3 phases  ['Dynamite', 'Rifle Butt', 'Rifle Shot']
 PASS mobile ch2 boss dies (real hits) -> ChapterComplete
 PASS mobile ch3 loads  THAR DESERT FORT
-PASS mobile ch3 arena 1 (spawned 3, real-input score 210)
+PASS mobile ch3 arena 1 (spawned 3, real-input score 480)
 PASS mobile ch3 fall into pit -> respawn on safe ground  hp=80
 PASS mobile ch3 boss intro card -> fight  rani
 PASS mobile ch3 boss uses 3 distinct attacks + 3 phases  ['Twin Talwars', 'Whip Crack', 'Whirlwind']
 PASS mobile ch3 boss dies (real hits) -> ChapterComplete
 PASS mobile ch4 loads  SHIPBREAKING YARD
-PASS mobile ch4 arena 1 (spawned 3, real-input score 160)
+PASS mobile ch4 arena 1 (spawned 3, real-input score 660)
 PASS mobile ch4 fall into pit -> respawn on safe ground  hp=80
 PASS mobile ch4 boss intro card -> fight  lohar
 PASS mobile ch4 boss uses 3 distinct attacks + 3 phases  ['Bull Charge', 'Chainsaw Sweep', 'Ground Breaker']
 PASS mobile ch4 boss dies (real hits) -> ChapterComplete
 PASS mobile ch5 loads  GHATS OF VARANASI
-PASS mobile ch5 arena 1 (spawned 3, real-input score 320)
+PASS mobile ch5 arena 1 (spawned 3, real-input score 660)
 PASS mobile ch5 fall into pit -> respawn on safe ground  hp=80
 PASS mobile ch5 boss intro card -> fight  aghori
 PASS mobile ch5 boss uses 3 distinct attacks + 3 phases  ['Fire Trident', 'Pyre Eruption', 'Skull Spirits']
@@ -45,4 +45,4 @@ PASS mobile ch6 boss intro card -> fight  vikram
 PASS mobile ch6 boss uses 3 distinct attacks + 3 phases  ['Golden Revolver', 'Grenade', 'Sword Cane']
 PASS mobile ch6 boss dies (real hits) -> Victory
 PASS mobile zero console errors
-mobile 844x390: 47/47 passed; fps samples [23, 23, 25, 23, 24, 24, 24, 25, 24, 23, 24, 25]; wall-clock stretch x1.0
+mobile 844x390: 47/47 passed; fps samples [24, 23, 26, 26, 26, 24, 25, 25, 27, 26, 29, 28]; wall-clock stretch x1.0
